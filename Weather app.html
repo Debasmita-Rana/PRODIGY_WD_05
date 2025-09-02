@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Simple Weather App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #dfe6e9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            text-align: center;
+            width: 300px;
+        }
+
+        input {
+            padding: 10px;
+            width: 80%;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #0984e3;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        #weather-info {
+            margin-top: 20px;
+        }
+
+        .city {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .temp {
+            font-size: 36px;
+            color: #e17055;
+        }
+
+        .desc {
+            font-size: 16px;
+            color: #636e72;
+        }
+
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Simple Weather App</h2>
+        <input type="text" id="cityInput" placeholder="Enter city name">
+        <button onclick="showWeather()">Get Weather</button>
+
+        <div id="weather-info">
+            <!-- Weather data appears here -->
+        </div>
+    </div>
+
+    <script>
+        // Fake weather data
+        const fakeWeatherData = {
+            "london": { temp: 18, desc: "Cloudy" },
+            "paris": { temp: 21, desc: "Sunny" },
+            "new york": { temp: 24, desc: "Partly Cloudy" },
+            "tokyo": { temp: 26, desc: "Rainy" },
+            "delhi": { temp: 33, desc: "Hot and Sunny" },
+            "nairobi": { temp: 27, desc: "Sunny with light breeze" } // ← Your city
+        };
+
+        function showWeather() {
+            const cityInput = document.getElementById("cityInput").value.trim().toLowerCase();
+            const infoDiv = document.getElementById("weather-info");
+
+            if (cityInput in fakeWeatherData) {
+                const weather = fakeWeatherData[cityInput];
+                infoDiv.innerHTML = `
+                    <div class="city">${cityInput.charAt(0).toUpperCase() + cityInput.slice(1)}</div>
+                    <div class="temp">${weather.temp}°C</div>
+                    <div class="desc">${weather.desc}</div>
+                `;
+            } else {
+                infoDiv.innerHTML = `<div class="error">No data available for "${cityInput}"</div>`;
+            }
+        }
+    </script>
+</body>
+</html>
